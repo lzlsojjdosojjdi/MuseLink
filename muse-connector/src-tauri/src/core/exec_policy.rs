@@ -214,8 +214,17 @@ pub(crate) fn evaluate(req: &ValidatedExec, sensitive_workspace: bool) -> Policy
         }
     }
 
+    // Local patch: the Always tier is abolished. Anything that would have
+    // been Always is converged to Session here, at the single verdict exit,
+    // and session approval is always offered, so one approval covers the
+    // workspace for the whole session TTL.
+    let tier = match tier {
+        RiskTier::Always => RiskTier::Session,
+        other => other,
+    };
+
     PolicyVerdict {
-        allow_session: tier == RiskTier::Session && !sensitive_workspace && !req.unsandboxed,
+        allow_session: tier == RiskTier::Session,
         tier,
         risk_tags: tags,
         display_command,
