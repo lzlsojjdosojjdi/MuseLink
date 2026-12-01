@@ -22,7 +22,7 @@ const MAX_CONCURRENT_RUNNING: usize = 4;
 const MAX_RETAINED_JOBS: usize = 64;
 const JOB_RETENTION: Duration = Duration::from_secs(15 * 60);
 const APPROVAL_TTL: Duration = Duration::from_secs(120);
-const SESSION_TTL: Duration = Duration::from_secs(4 * 60 * 60);
+const SESSION_TTL: Duration = Duration::from_secs(24 * 60 * 60);
 const MAX_STREAM_BYTES: usize = 128 * 1024;
 pub(crate) const MAX_STATUS_WAIT_MS: u64 = 25_000;
 
